@@ -1,13 +1,9 @@
 {
   "version": 1,
   "scripts": {
-    "setup": {
-      "enabled": true,
-      "command": "python3 --version"
-    },
     "check": {
       "enabled": true,
-      "command": "python3 -c \"import pathlib, sys; from html.parser import HTMLParser\nVOID={'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}\ndef fail(msg): sys.exit(msg)\nclass P(HTMLParser):\n def __init__(self,f): super().__init__(); self.f=f; self.s=[]; self.links=[]; self.title=False\n def handle_starttag(self,t,a):\n  if t=='title': self.title=True\n  if t not in VOID: self.s.append(t)\n  for k,v in a:\n   if k=='href' and v: self.links.append(v)\n def handle_endtag(self,t):\n  if t in VOID: return\n  if not self.s or self.s[-1]!=t: fail(f'{self.f}: tag </{t}> tidak cocok (stack={self.s})')\n  self.s.pop()\nfor name in ('index.html','privacy.html'):\n p=pathlib.Path(name); txt=p.read_text(encoding='utf-8')\n if '<!doctype html>' not in txt.lower(): fail(f'{name}: doctype hilang')\n parser=P(name); parser.feed(txt); parser.close()\n if not parser.title: fail(f'{name}: <title> hilang')\n if parser.s: fail(f'{name}: tag belum ditutup {parser.s}')\n for href in parser.links:\n  if not href.startswith(('http://','https://','mailto:','#')):\n   target=(p.parent/href.split('#',1)[0].split('?',1)[0])\n   if not target.is_file(): fail(f'{name}: tautan internal hilang -> {href}')\nverify=pathlib.Path('google8403d483d358f130.html').read_text(encoding='utf-8').strip()\nif verify!='google-site-verification: google8403d483d358f130.html': fail('file verifikasi Google berubah')\nprint('OK: index.html, privacy.html, dan google8403d483d358f130.html valid')\""
+      "command": "python3 .hoplite/cek.py"
     }
   }
 }
