@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "scripts": {
+    "check": {
+      "enabled": true,
+      "command": "python3 .hoplite/cek.py"
+    }
+  }
+}
